@@ -442,6 +442,41 @@
   }
   .rest-controls button.primary{ background: var(--amber); border-color: var(--amber); color:#1A1500; }
 
+  /* ---- corrida ---- */
+  .run-panel{ display:none; }
+  .run-panel.active{ display:block; }
+  .run-card{ background: var(--surface); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:12px; }
+  .run-card h3{ margin:0 0 6px; font-size:17px; }
+  .run-muted{ color: var(--muted); font-size:13px; line-height:1.5; margin:0 0 10px; }
+  .run-big{ font-size:52px; font-weight:800; font-variant-numeric: tabular-nums; margin:2px 0 6px; line-height:1; }
+  .run-phase{ font-size:20px; font-weight:800; margin:0; }
+  .run-phase.run{ color:#7FB77E; }
+  .run-phase.walk{ color: var(--amber); }
+  .run-bar{ height:8px; background: var(--surface-2); border-radius:4px; overflow:hidden; margin:8px 0; }
+  .run-bar > div{ height:100%; background:#7FB77E; width:0; }
+  .run-btns{ display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .run-btns button{
+    appearance:none; border:1px solid var(--line); background: var(--surface-2); color: var(--text);
+    font-size:13px; font-weight:700; padding:10px 14px; border-radius:8px; cursor:pointer;
+  }
+  .run-btns button.primary{ background:#7FB77E; border-color:#7FB77E; color:#0F1A10; }
+  .run-fields{ display:flex; gap:10px; margin-bottom:10px; }
+  .run-fields label{ flex:1; font-size:12px; color: var(--muted); display:block; }
+  .run-fields input{
+    display:block; width:100%; margin-top:4px; background: var(--surface-2); border:1px solid var(--line);
+    border-radius:6px; color: var(--text); font-size:16px; font-weight:700; padding:9px 10px;
+  }
+  .run-check{ display:block; font-size:13px; color: var(--text); margin-bottom:6px; }
+  .run-chart{ display:flex; align-items:flex-end; gap:6px; height:90px; margin:10px 0 4px; }
+  .run-chart .col{ flex:1; background:#7FB77E; border-radius:3px 3px 0 0; min-height:2px; position:relative; }
+  .run-chart .col span{ position:absolute; top:-15px; left:0; right:0; text-align:center; font-size:10px; color: var(--muted); }
+  .run-chart-labels{ display:flex; gap:6px; }
+  .run-chart-labels span{ flex:1; text-align:center; font-size:10px; color: var(--muted); }
+  .run-hist-row{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--line); font-size:13px; }
+  .run-hist-row:first-of-type{ border-top:none; }
+  .run-hist-row .tag{ font-size:11px; color:#7FB77E; font-weight:700; margin-left:6px; }
+  .run-hist-row button{ background:transparent; border:none; color: var(--muted); font-size:18px; cursor:pointer; padding:0 4px; }
+
   /* ---- animations ---- */
   @keyframes push{ 0%,100%{ transform: translateX(0); } 50%{ transform: translateX(10px); } }
   @keyframes hinge{ 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(-38deg); } }
@@ -491,6 +526,7 @@
     <button data-day="sex">Sexta</button>
     <button data-day="sab">Sábado</button>
     <button data-day="dom">Domingo</button>
+    <button data-run-tab data-day="run">Corrida</button>
   </nav>
 
   <div class="total-bar">
@@ -815,6 +851,52 @@
     </div>
   </section>
 
+  <!-- CORRIDA -->
+  <section class="run-panel" id="runPanel" style="--accent-color:#7FB77E">
+    <div class="day-top">
+      <p class="day-focus">Meta: <strong>correr 10 km</strong></p>
+      <span class="progress" id="runWeekLabel">Semana 1 de 16</span>
+    </div>
+
+    <div class="run-card" id="runToday"></div>
+
+    <div class="run-card" id="runTimer" hidden>
+      <p class="run-muted" id="runPhaseInfo"></p>
+      <p class="run-phase" id="runPhaseLabel">—</p>
+      <p class="run-big" id="runClock">00:00</p>
+      <div class="run-bar"><div id="runBar"></div></div>
+      <p class="run-muted" id="runNext"></p>
+      <div class="run-btns">
+        <button class="primary" id="runPauseBtn" data-run-pause>Pausar</button>
+        <button data-run-skip>Pular fase</button>
+        <button data-run-end>Encerrar</button>
+      </div>
+    </div>
+
+    <div class="run-card" id="runForm" hidden>
+      <h3>Registrar corrida</h3>
+      <div class="run-fields">
+        <label>Distância (km)<input type="number" inputmode="decimal" step="0.01" min="0" id="runKm" placeholder="ex: 3,5"></label>
+        <label>Tempo (min)<input type="number" inputmode="numeric" min="1" id="runMin"></label>
+      </div>
+      <label class="run-check" id="runPlanWrap"><input type="checkbox" id="runPlanCheck"> Contar como sessão do plano</label>
+      <div class="run-btns">
+        <button class="primary" data-run-save>Salvar</button>
+        <button data-run-cancel>Cancelar</button>
+      </div>
+    </div>
+
+    <div class="run-card" id="runStats"></div>
+    <div class="run-card" id="runHistory"></div>
+
+    <div class="run-card">
+      <h3>Dicas para começar</h3>
+      <p class="run-muted">Corra em ritmo leve: você deve conseguir falar frases curtas. Se faltar ar, caminhe mais.</p>
+      <p class="run-muted">Com 2 dias por semana, deixe um dia de intervalo entre as corridas. Para quem treina musculação de segunda, terça, quinta e sexta, quarta e sábado costumam encaixar bem.</p>
+      <p class="run-muted">Se uma semana ficar pesada, repita a semana antes de avançar (botão "Voltar 1 semana"). Pare e procure um médico se sentir dor forte, tontura ou falta de ar fora do normal. Se você está sedentário ou tem alguma condição de saúde, converse com um médico antes de começar.</p>
+    </div>
+  </section>
+
   <footer>
     Marque um exercício ao concluí-lo — o progresso fica salvo neste dispositivo. Use "Trocar exercício" abaixo de cada série para substituir por uma variação do mesmo grupo muscular, ou "Adicionar exercício" para incluir um novo.
   </footer>
@@ -1049,6 +1131,7 @@
     const idx = sel.value;
     const entry = EXERCISE_LIBRARY[sel.dataset.category][idx];
     applyExercise(card, entry, DAY_COLOR[day]);
+    if(card.dataset.goalSets) card.querySelector('.sets').textContent = card.dataset.goalSets;
     resetLog(card);
     sel.value = '';
     const swaps = await loadSwaps(day);
@@ -1204,11 +1287,12 @@
       el.dataset.ex = item.id;
       el.querySelector('.swap-select').dataset.slot = item.id;
       if(item.gen) el.dataset.gen = '1';
+      if(item.sets){ el.dataset.goalSets = item.sets; el.querySelector('.sets').textContent = item.sets; }
       panel.appendChild(el);
     });
   }
 
-  function buildGenUI(){
+  function buildGenUI(day){
     const wrap = document.createElement('div');
     wrap.innerHTML = `
       <button class="add-card" data-gen-trigger>⚡ Gerar treino por grupos</button>
@@ -1221,6 +1305,13 @@
           <label class="chip"><input type="checkbox" value="ombro"><span>Ombro</span></label>
           <label class="chip"><input type="checkbox" value="triceps"><span>Tríceps</span></label>
           <label class="chip"><input type="checkbox" value="biceps"><span>Bíceps</span></label>
+        </div>
+        <p class="add-or">Objetivo do treino:</p>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="goal-${day}" value="massa" checked><span>Ganhar massa</span></label>
+          <label class="chip"><input type="radio" name="goal-${day}" value="calorias"><span>Queimar calorias</span></label>
+          <label class="chip"><input type="radio" name="goal-${day}" value="forca"><span>Força</span></label>
+          <label class="chip"><input type="radio" name="goal-${day}" value="definicao"><span>Resistência e definição</span></label>
         </div>
         <p class="add-or" data-gen-msg></p>
         <div class="add-form-actions">
@@ -1236,7 +1327,7 @@
   function addAddCardUI(panel){
     const ui = buildAddUI(panel.dataset.day);
     panel.appendChild(ui);
-    panel.appendChild(buildGenUI());
+    panel.appendChild(buildGenUI(panel.dataset.day));
   }
 
 
@@ -1651,7 +1742,7 @@
         const reps = row.querySelector('[data-reps]');
         if(!kg.value && row.dataset.prevKg) kg.value = row.dataset.prevKg;
         if(!reps.value && row.dataset.prevReps) reps.value = row.dataset.prevReps;
-        startRest();
+        startRest(restSecFor(dayOf(card)));
       }
       persistLog(card);
       const rows = Array.from(card.querySelectorAll('.log-row'));
@@ -1707,7 +1798,20 @@
     biceps:  [['biceps', 2]]
   };
   const GEN_LABEL = { perna: 'perna', peito: 'peito', costas: 'costas', ombro: 'ombro', triceps: 'tríceps', biceps: 'bíceps' };
-  const GEN_MAX = 9;
+  const GOALS = {
+    massa:     { label: 'ganhar massa',            sets: '3 séries × 8–12',  rest: 90,  max: 9 },
+    calorias:  { label: 'queimar calorias',        sets: '4 séries × 15–20', rest: 30,  max: 9 },
+    forca:     { label: 'força',                   sets: '4 séries × 4–6',   rest: 180, max: 6 },
+    definicao: { label: 'resistência e definição', sets: '3 séries × 12–15', rest: 45,  max: 9 }
+  };
+  const GOAL_PREFIX = 'treino-goal:';
+  function restSecFor(day){
+    if(FREE_DAYS.includes(day)){
+      const g = localStorage.getItem(GOAL_PREFIX + day);
+      if(g && GOALS[g]) return GOALS[g].rest;
+    }
+    return restDefault();
+  }
   const FOCUS_PREFIX = 'treino-focus:';
   const FREE_DAYS = ['qua', 'sab', 'dom'];
 
@@ -1724,11 +1828,11 @@
     if(t) setFocus(panel, t);
   }
 
-  function planFor(groups){
+  function planFor(groups, max){
     const items = [];
     GEN_ORDER.filter(g => groups.includes(g)).forEach(g => GEN_PLAN[g].forEach(([cat, n]) => items.push({ cat, n })));
     let total = items.reduce((s, i) => s + i.n, 0);
-    while(total > GEN_MAX){
+    while(total > max){
       const big = items.reduce((a, b) => (b.n > a.n ? b : a));
       if(big.n <= 1) break;
       big.n--; total--;
@@ -1767,23 +1871,27 @@
     return list;
   }
 
-  async function generateWorkout(panel, groups){
+  async function generateWorkout(panel, groups, goalKey){
+    const goal = GOALS[goalKey] || GOALS.massa;
     const day = panel.dataset.day;
     const color = DAY_COLOR[day];
     const list = await removeGenerated(panel);
-    planFor(groups).forEach(({ cat, n }) => {
+    planFor(groups, goal.max).forEach(({ cat, n }) => {
       pickIdx(cat, n).forEach(idx => {
         const { el, slotId } = buildLibraryCardEl(day, cat, idx, color);
         el.dataset.gen = '1';
+        el.dataset.goalSets = goal.sets;
+        el.querySelector('.sets').textContent = goal.sets;
         insertCard(panel, el);
         decorateCard(el);
-        list.push({ id: slotId, category: cat, idx, gen: true });
+        list.push({ id: slotId, category: cat, idx, gen: true, sets: goal.sets });
       });
     });
     await saveLibAdded(day, list);
     if(FREE_DAYS.includes(day)){
-      const text = joinPt(GEN_ORDER.filter(g => groups.includes(g)).map(g => GEN_LABEL[g]));
+      const text = joinPt(GEN_ORDER.filter(g => groups.includes(g)).map(g => GEN_LABEL[g])) + ' · ' + goal.label;
       lsSet(FOCUS_PREFIX + day, text);
+      lsSet(GOAL_PREFIX + day, goalKey);
       setFocus(panel, text);
     }
     updateProgress(panel);
@@ -1810,6 +1918,7 @@
       await removeGenerated(panel);
       if(FREE_DAYS.includes(panel.dataset.day)){
         lsSet(FOCUS_PREFIX + panel.dataset.day, '');
+        lsSet(GOAL_PREFIX + panel.dataset.day, '');
         setFocus(panel, 'a definir');
       }
       updateProgress(panel);
@@ -1820,15 +1929,328 @@
     if(go){
       const form = go.closest('[data-gen-form]');
       const panel = form.closest('.day-panel');
-      const groups = Array.from(form.querySelectorAll('.chip input:checked')).map(i => i.value);
+      const groups = Array.from(form.querySelectorAll('.chip input[type="checkbox"]:checked')).map(i => i.value);
       const msg = form.querySelector('[data-gen-msg]');
       if(!groups.length){ msg.textContent = 'Escolha pelo menos um grupo.'; return; }
       msg.textContent = '';
-      await generateWorkout(panel, groups);
+      const goalEl = form.querySelector('input[name^="goal-"]:checked');
+      await generateWorkout(panel, groups, goalEl ? goalEl.value : 'massa');
       form.classList.remove('open');
       form.previousElementSibling.style.display = '';
     }
   });
+
+  // ---- corrida ----
+  const RUN_PLAN_KEY = 'treino-run-plan';
+  const RUNS_KEY = 'treino-runs';
+  const WARM_SEC = 300;
+  const iv = (run, walk, reps) => ({ t: 'iv', run, walk, reps });
+  const co = (min) => ({ t: 'co', run: min });
+  const RUN_PLAN = [
+    [iv(1, 2, 8), iv(1, 2, 8)],
+    [iv(2, 2, 6), iv(2, 2, 6)],
+    [iv(3, 2, 6), iv(3, 2, 6)],
+    [iv(4, 2, 5), iv(4, 2, 5)],
+    [iv(5, 2, 4), iv(6, 2, 4)],
+    [iv(8, 2, 3), iv(10, 2, 3)],
+    [iv(10, 1, 3), iv(15, 1, 2)],
+    [co(20), co(25)],
+    [co(25), co(30)],
+    [co(30), co(35)],
+    [co(30), co(40)],
+    [co(35), co(45)],
+    [co(35), co(50)],
+    [co(40), co(55)],
+    [co(40), co(60)],
+    [co(30), co(70)]
+  ];
+  const RUN_TOTAL = RUN_PLAN.length * 2;
+
+  function runDone(){
+    const p = readJSON(RUN_PLAN_KEY, null);
+    const n = p ? Number(p.done) : 0;
+    return n > 0 ? Math.min(n, RUN_TOTAL) : 0;
+  }
+  function setRunDone(n){ lsSet(RUN_PLAN_KEY, JSON.stringify({ done: Math.max(0, Math.min(n, RUN_TOTAL)) })); }
+  function runList(){ const l = readJSON(RUNS_KEY, []); return Array.isArray(l) ? l : []; }
+  function saveRunList(l){ lsSet(RUNS_KEY, JSON.stringify(l)); }
+  function specFor(done){ return RUN_PLAN[Math.floor(done / 2)][done % 2]; }
+  function describeSpec(s){
+    return s.t === 'iv' ? s.run + ' min correndo + ' + s.walk + ' min caminhando × ' + s.reps : s.run + ' min correndo sem parar';
+  }
+  function specMinutes(s){ return s.t === 'iv' ? 10 + s.reps * s.run + (s.reps - 1) * s.walk : 10 + s.run; }
+
+  function buildPhases(s){
+    const ph = [{ label: 'Aquecimento (caminhada)', kind: 'walk', sec: WARM_SEC }];
+    if(s.t === 'iv'){
+      for(let r = 1; r <= s.reps; r++){
+        ph.push({ label: 'Corra', kind: 'run', sec: s.run * 60, round: r, rounds: s.reps });
+        if(r < s.reps) ph.push({ label: 'Caminhe', kind: 'walk', sec: s.walk * 60, round: r, rounds: s.reps });
+      }
+    }else{
+      ph.push({ label: 'Corra', kind: 'run', sec: s.run * 60, round: 1, rounds: 1 });
+    }
+    ph.push({ label: 'Desaquecimento (caminhada)', kind: 'walk', sec: WARM_SEC });
+    return ph;
+  }
+
+  function fmtKm(n){ return String(Math.round(n * 100) / 100).replace('.', ','); }
+  function fmtPace(min, km){
+    if(!(km > 0) || !(min > 0)) return '–';
+    const s = Math.round(min * 60 / km);
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + '/km';
+  }
+  function startOfWeek(d){
+    const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+    return x;
+  }
+  function dkey(d){
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function renderRunToday(){
+    const el = document.getElementById('runToday');
+    const label = document.getElementById('runWeekLabel');
+    const done = runDone();
+    if(done >= RUN_TOTAL){
+      label.textContent = 'Plano concluído';
+      el.innerHTML = '<h3>Plano concluído 🎉</h3><p class="run-muted">Você completou as ' + RUN_TOTAL + ' sessões. Agora é manter a rotina e registrar suas corridas livres.</p>' +
+        '<div class="run-btns"><button class="primary" data-run-free>Registrar corrida livre</button><button data-run-back>Voltar 1 semana</button><button data-run-reset>Reiniciar plano</button></div>';
+      return;
+    }
+    const week = Math.floor(done / 2) + 1;
+    const letter = done % 2 === 0 ? 'A' : 'B';
+    const s = specFor(done);
+    const last = week === RUN_PLAN.length && letter === 'B';
+    label.textContent = 'Semana ' + week + ' de ' + RUN_PLAN.length;
+    el.innerHTML = '<p class="run-muted" style="margin-bottom:4px">Próxima sessão · semana ' + week + ', sessão ' + letter + '</p>' +
+      '<h3>' + describeSpec(s) + '</h3>' +
+      '<p class="run-muted">Duração total ≈ ' + specMinutes(s) + ' min, já com 5 min de aquecimento e 5 min de desaquecimento caminhando.' +
+      (last ? ' Esta é a corrida da meta: o objetivo é chegar aos 10 km, e o tempo é só uma referência.' : '') + '</p>' +
+      '<div class="run-bar"><div style="width:' + Math.round(done / RUN_TOTAL * 100) + '%"></div></div>' +
+      '<p class="run-muted">' + done + ' de ' + RUN_TOTAL + ' sessões concluídas</p>' +
+      '<div class="run-btns"><button class="primary" data-run-start>▶ Iniciar sessão</button><button data-run-free>Registrar corrida livre</button></div>' +
+      '<div class="run-btns"><button data-run-back>Voltar 1 semana</button><button data-run-reset>Reiniciar plano</button></div>';
+  }
+
+  function renderRunStats(){
+    const runs = runList();
+    const totalKm = runs.reduce((s, r) => s + (Number(r.km) || 0), 0);
+    const longest = runs.reduce((m, r) => Math.max(m, Number(r.km) || 0), 0);
+    const weeks = [];
+    const monday = startOfWeek(new Date());
+    for(let i = 7; i >= 0; i--){
+      const d = new Date(monday); d.setDate(d.getDate() - 7 * i);
+      weeks.push({ key: dkey(d), label: String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'), km: 0 });
+    }
+    runs.forEach(r => {
+      const w = weeks.find(x => x.key === dkey(startOfWeek(new Date(r.date))));
+      if(w) w.km += Number(r.km) || 0;
+    });
+    const max = Math.max(10, ...weeks.map(w => w.km));
+    const pct = Math.min(100, Math.round(longest / 10 * 100));
+    document.getElementById('runStats').innerHTML =
+      '<h3>Progresso</h3>' +
+      '<p class="run-muted">Maior corrida: <strong style="color:var(--text)">' + fmtKm(longest) + ' km</strong> de 10 km (' + pct + '%)</p>' +
+      '<div class="run-bar"><div style="width:' + pct + '%"></div></div>' +
+      '<p class="run-muted">' + runs.length + ' corridas · ' + fmtKm(totalKm) + ' km no total</p>' +
+      '<p class="run-muted" style="margin-bottom:0">Km por semana (últimas 8):</p>' +
+      '<div class="run-chart">' + weeks.map(w => '<div class="col" style="height:' + Math.max(2, Math.round(w.km / max * 100)) + '%">' + (w.km > 0 ? '<span>' + fmtKm(w.km) + '</span>' : '') + '</div>').join('') + '</div>' +
+      '<div class="run-chart-labels">' + weeks.map(w => '<span>' + w.label + '</span>').join('') + '</div>';
+  }
+
+  function renderRunHistory(){
+    const runs = runList().slice().sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 10);
+    const el = document.getElementById('runHistory');
+    if(!runs.length){ el.innerHTML = '<h3>Corridas</h3><p class="run-muted" style="margin:0">Nenhuma corrida registrada ainda.</p>'; return; }
+    el.innerHTML = '<h3>Corridas</h3>' + runs.map(r => {
+      const d = new Date(r.date);
+      const dt = String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0');
+      const km = Number(r.km) || 0, min = Number(r.min) || 0;
+      return '<div class="run-hist-row"><span>' + dt + ' · ' + (km ? fmtKm(km) + ' km · ' : '') + min + ' min · ' + fmtPace(min, km) +
+        (r.plan ? '<span class="tag">plano</span>' : '') + '</span><button data-run-del="' + Number(r.id) + '" title="Apagar">×</button></div>';
+    }).join('');
+  }
+
+  function renderRun(){ renderRunToday(); renderRunStats(); renderRunHistory(); }
+
+  // ---- cronômetro de intervalos ----
+  let rt = null;
+
+  function beepFreq(freq, times){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if(audioCtx.state === 'suspended') audioCtx.resume();
+      for(let n = 0; n < times; n++){
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.connect(g); g.connect(audioCtx.destination);
+        o.frequency.value = freq; g.gain.value = 0.2;
+        const t = audioCtx.currentTime + n * 0.35;
+        o.start(t); o.stop(t + 0.22);
+      }
+    }catch(e){}
+  }
+  function runAlert(kind){
+    beepFreq(kind === 'run' ? 880 : 523, 2);
+    if(navigator.vibrate) navigator.vibrate(kind === 'run' ? [300, 120, 300] : [500]);
+  }
+  async function acquireWake(){
+    try{ if(rt && 'wakeLock' in navigator) rt.wake = await navigator.wakeLock.request('screen'); }catch(e){}
+  }
+  function releaseWake(){
+    try{ if(rt && rt.wake){ rt.wake.release(); rt.wake = null; } }catch(e){}
+  }
+
+  function renderRunTimer(left){
+    const ph = rt.phases[rt.i];
+    const lab = document.getElementById('runPhaseLabel');
+    lab.textContent = ph.label;
+    lab.className = 'run-phase ' + ph.kind;
+    document.getElementById('runClock').textContent = fmtSec(Math.max(0, left));
+    const now = rt.paused !== null ? rt.pausedAt : Date.now();
+    const elapsed = Math.max(0, Math.round((now - rt.startedAt - rt.pausedTotal) / 1000));
+    document.getElementById('runPhaseInfo').textContent =
+      (ph.kind === 'run' && ph.rounds > 1 ? 'Rodada ' + ph.round + ' de ' + ph.rounds + ' · ' : '') + fmtSec(elapsed) + ' decorridos';
+    document.getElementById('runBar').style.width = Math.min(100, Math.round(elapsed / rt.totalSec * 100)) + '%';
+    const nx = rt.phases[rt.i + 1];
+    document.getElementById('runNext').textContent = nx ? 'Depois: ' + nx.label + ' (' + Math.round(nx.sec / 60 * 10) / 10 + ' min)' : 'Última fase';
+  }
+
+  function startRunSession(){
+    const done = runDone();
+    if(done >= RUN_TOTAL || rt) return;
+    const spec = specFor(done);
+    const phases = buildPhases(spec);
+    const totalSec = phases.reduce((s, p) => s + p.sec, 0);
+    rt = { phases, i: 0, end: Date.now() + phases[0].sec * 1000, paused: null, pausedAt: 0, pausedTotal: 0,
+           startedAt: Date.now(), totalSec, planned: totalSec / 60, tick: null, wake: null };
+    document.getElementById('runToday').hidden = true;
+    document.getElementById('runForm').hidden = true;
+    document.getElementById('runTimer').hidden = false;
+    document.getElementById('runPauseBtn').textContent = 'Pausar';
+    acquireWake();
+    runAlert('walk');
+    rt.tick = setInterval(tickRun, 250);
+    renderRunTimer(phases[0].sec);
+  }
+
+  function tickRun(){
+    if(!rt || rt.paused !== null) return;
+    let moved = false;
+    while(rt && Math.ceil((rt.end - Date.now()) / 1000) <= 0){
+      rt.i++;
+      if(rt.i >= rt.phases.length){ finishRun(true); return; }
+      rt.end += rt.phases[rt.i].sec * 1000;
+      moved = true;
+    }
+    if(moved) runAlert(rt.phases[rt.i].kind);
+    renderRunTimer(Math.ceil((rt.end - Date.now()) / 1000));
+  }
+
+  function skipRunPhase(){
+    if(!rt) return;
+    rt.i++;
+    if(rt.i >= rt.phases.length){ finishRun(true); return; }
+    rt.end = Date.now() + rt.phases[rt.i].sec * 1000;
+    if(rt.paused !== null){ rt.paused = rt.phases[rt.i].sec * 1000; }
+    runAlert(rt.phases[rt.i].kind);
+    renderRunTimer(rt.phases[rt.i].sec);
+  }
+
+  function toggleRunPause(){
+    if(!rt) return;
+    const btn = document.getElementById('runPauseBtn');
+    if(rt.paused === null){
+      rt.paused = Math.max(0, rt.end - Date.now());
+      rt.pausedAt = Date.now();
+      btn.textContent = 'Continuar';
+      releaseWake();
+    }else{
+      rt.end = Date.now() + rt.paused;
+      rt.pausedTotal += Date.now() - rt.pausedAt;
+      rt.paused = null;
+      btn.textContent = 'Pausar';
+      acquireWake();
+      tickRun();
+    }
+  }
+
+  function finishRun(completed){
+    if(!rt) return;
+    clearInterval(rt.tick);
+    releaseWake();
+    const now = rt.paused !== null ? rt.pausedAt : Date.now();
+    const elapsedSec = Math.min(rt.totalSec, Math.max(0, (now - rt.startedAt - rt.pausedTotal) / 1000));
+    const minutes = Math.max(1, Math.round(elapsedSec / 60));
+    const planned = rt.planned;
+    rt = null;
+    if(completed){ beepFreq(880, 3); if(navigator.vibrate) navigator.vibrate([300, 150, 300, 150, 300]); }
+    document.getElementById('runTimer').hidden = true;
+    openRunForm({ minutes, plan: true, planChecked: completed || minutes >= planned * 0.7 });
+  }
+
+  function openRunForm(opts){
+    document.getElementById('runToday').hidden = true;
+    document.getElementById('runTimer').hidden = true;
+    document.getElementById('runForm').hidden = false;
+    document.getElementById('runKm').value = '';
+    document.getElementById('runMin').value = opts.minutes || '';
+    document.getElementById('runPlanWrap').style.display = opts.plan ? 'block' : 'none';
+    document.getElementById('runPlanCheck').checked = !!opts.planChecked;
+  }
+  function closeRunForm(){
+    document.getElementById('runForm').hidden = true;
+    document.getElementById('runToday').hidden = false;
+  }
+
+  function saveRun(){
+    const km = parseFloat(String(document.getElementById('runKm').value).replace(',', '.')) || 0;
+    const min = parseInt(document.getElementById('runMin').value, 10) || 0;
+    if(min < 1){ document.getElementById('runMin').focus(); return; }
+    const plan = document.getElementById('runPlanWrap').style.display !== 'none' && document.getElementById('runPlanCheck').checked;
+    const list = runList();
+    list.push({ id: Date.now(), date: new Date().toISOString(), km, min, plan });
+    saveRunList(list);
+    if(plan) setRunDone(runDone() + 1);
+    closeRunForm();
+    renderRun();
+  }
+
+  document.addEventListener('click', (e) => {
+    if(e.target.closest('[data-run-start]')){ startRunSession(); return; }
+    if(e.target.closest('[data-run-free]')){ openRunForm({ minutes: '', plan: false, planChecked: false }); return; }
+    if(e.target.closest('[data-run-pause]')){ toggleRunPause(); return; }
+    if(e.target.closest('[data-run-skip]')){ skipRunPhase(); return; }
+    if(e.target.closest('[data-run-end]')){ finishRun(false); return; }
+    if(e.target.closest('[data-run-save]')){ saveRun(); return; }
+    if(e.target.closest('[data-run-cancel]')){ closeRunForm(); return; }
+    if(e.target.closest('[data-run-back]')){
+      if(confirm('Voltar 1 semana no plano (2 sessões)?')){ setRunDone(Math.max(0, runDone() - 2)); renderRun(); }
+      return;
+    }
+    if(e.target.closest('[data-run-reset]')){
+      if(confirm('Reiniciar o plano de corrida do começo? O histórico de corridas continua.')){ setRunDone(0); renderRun(); }
+      return;
+    }
+    const del = e.target.closest('[data-run-del]');
+    if(del){
+      const id = Number(del.dataset.runDel);
+      const list = runList();
+      const item = list.find(r => Number(r.id) === id);
+      if(!item) return;
+      saveRunList(list.filter(r => Number(r.id) !== id));
+      if(item.plan) setRunDone(runDone() - 1);
+      renderRun();
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'visible' && rt && rt.paused === null){ acquireWake(); tickRun(); }
+  });
+
+  renderRun();
 
   // ---- cronômetro de treino ----
   let elapsedMs = 0;
@@ -1890,7 +2312,10 @@
       navButtons.forEach(b => b.classList.remove('active'));
       panels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelector('.day-panel[data-day="' + btn.dataset.day + '"]').classList.add('active');
+      const runP = document.getElementById('runPanel');
+      runP.classList.remove('active');
+      if(btn.dataset.day === 'run'){ runP.classList.add('active'); }
+      else{ document.querySelector('.day-panel[data-day="' + btn.dataset.day + '"]').classList.add('active'); }
       btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
     });
   });
