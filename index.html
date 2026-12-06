@@ -477,6 +477,34 @@
   .run-hist-row .tag{ font-size:11px; color:#7FB77E; font-weight:700; margin-left:6px; }
   .run-hist-row button{ background:transparent; border:none; color: var(--muted); font-size:18px; cursor:pointer; padding:0 4px; }
 
+  /* ---- repaginada ---- */
+  header.hero h1{ font-size: clamp(30px, 5.5vw, 44px); }
+  .pills{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .pill{
+    font-size:12px; font-weight:700; color: var(--text);
+    background: var(--surface); border:1px solid var(--line); border-radius:999px; padding:6px 12px;
+  }
+  nav.days button small{ display:block; font-size:11px; font-weight:600; color: var(--muted); margin-top:2px; letter-spacing:0; }
+  nav.days button.active small{ color: var(--accent-color, var(--amber)); }
+  details.guide{
+    background: var(--surface); border:1px solid var(--line); border-radius:10px;
+    padding: 12px 16px; margin: 0 0 22px;
+  }
+  details.guide summary{ cursor:pointer; font-weight:800; font-size:15px; list-style:none; }
+  details.guide summary::-webkit-details-marker{ display:none; }
+  details.guide summary::after{ content:'＋'; float:right; color: var(--muted); }
+  details.guide[open] summary::after{ content:'－'; }
+  .guide-body h4{ margin:14px 0 4px; font-size:13px; color: var(--amber); }
+  .guide-body p{ margin:0; font-size:13px; line-height:1.55; color: var(--muted); }
+  .day-meta{ margin: -6px 0 14px; font-size:12px; color: var(--muted); }
+  .card-body .note{ font-size:12px; line-height:1.45; color: var(--muted); margin: 5px 0 0; }
+  .pair-tag{
+    display:inline-block; font-size:11px; font-weight:800; padding:1px 8px; margin-right:6px;
+    border-radius:999px; background: var(--surface-2); color: var(--accent-color, var(--amber)); vertical-align:middle;
+  }
+  .card.info{ background: transparent; border-style: dashed; }
+  .run-link h3{ margin:0 0 6px; }
+
   /* ---- animations ---- */
   @keyframes push{ 0%,100%{ transform: translateX(0); } 50%{ transform: translateX(10px); } }
   @keyframes hinge{ 0%,100%{ transform: rotate(0deg); } 50%{ transform: rotate(-38deg); } }
@@ -515,18 +543,41 @@
 
   <header class="hero">
     <div class="bar"></div>
-    <h1>Treino da semana</h1>
+    <h1>Plano de recomposição</h1>
+    <div class="pills">
+      <span class="pill">Ganhar massa + perder gordura</span>
+      <span class="pill">Seg–sex · até 50 min</span>
+      <span class="pill">Meta: 10 km</span>
+    </div>
   </header>
 
+  <details class="guide">
+    <summary>Como seguir o plano</summary>
+    <div class="guide-body">
+      <h4>Progressão de carga (dupla progressão)</h4>
+      <p>Cada exercício tem uma faixa de repetições (ex.: 8–12). Escolha uma carga com a qual você faça o número mais baixo da faixa com 1–2 repetições sobrando (RIR 1–2). Quando completar o topo da faixa em todas as séries, aumente 2–5% (ou 1–2 kg) na sessão seguinte. Os isoladores podem ir até RIR 0–1; os exercícios principais, não até a falha.</p>
+      <h4>Descanso e tempo</h4>
+      <p>Exercícios principais: 90–120 s. Isoladores: 45–60 s. Pares marcados A1/A2, B1/B2… são feitos em sequência, e você descansa só depois do segundo. O timer de descanso do app já segue isso.</p>
+      <h4>Semana de alívio</h4>
+      <p>A cada 6 semanas, faça uma semana com 1 série a menos em cada exercício, mantendo as cargas. A corrida também tem a semana 6 mais leve.</p>
+      <h4>Musculação e corrida juntas</h4>
+      <p>A corrida principal fica na quarta, entre os dois treinos de perna. Na quinta, a corrida leve vem depois do treino de superiores. Se uma sessão de corrida deixar as pernas pesadas no dia seguinte, reduza o ritmo, não a musculação.</p>
+      <h4>Alimentação e recuperação</h4>
+      <p>Para recomposição corporal: proteína em torno de 1,6–2,2 g por kg de peso por dia, déficit calórico leve (algo como 10–15% abaixo da manutenção), sono de 7–9 h e 7–10 mil passos por dia. Acompanhe peso semanal, medida da cintura e fotos a cada 4 semanas, que são mais confiáveis que só a balança. Para números exatos, vale um nutricionista.</p>
+      <h4>Segurança</h4>
+      <p>Aqueça sempre. Pare e procure um médico se sentir dor no peito, tontura, falta de ar fora do normal ou dor articular que não passa. Aos 40 anos e ao aumentar o volume de corrida, uma avaliação médica de rotina é recomendada.</p>
+    </div>
+  </details>
+
   <nav class="days" id="dayNav">
-    <button data-day="seg" class="active">Segunda</button>
-    <button data-day="ter">Terça</button>
-    <button data-day="qua">Quarta</button>
-    <button data-day="qui">Quinta</button>
-    <button data-day="sex">Sexta</button>
-    <button data-day="sab">Sábado</button>
-    <button data-day="dom">Domingo</button>
-    <button data-run-tab data-day="run">Corrida</button>
+    <button data-day="seg" class="active">Segunda<small>Superior A</small></button>
+    <button data-day="ter">Terça<small>Inferior A</small></button>
+    <button data-day="qua">Quarta<small>Corrida</small></button>
+    <button data-day="qui">Quinta<small>Superior B + corrida</small></button>
+    <button data-day="sex">Sexta<small>Inferior B</small></button>
+    <button data-day="sab">Sábado<small>Livre</small></button>
+    <button data-day="dom">Domingo<small>Livre</small></button>
+    <button data-run-tab data-day="run">Corrida<small>Plano 10 km</small></button>
   </nav>
 
   <div class="total-bar">
@@ -541,69 +592,98 @@
   <!-- SEGUNDA -->
   <section class="day-panel active" data-day="seg" style="--accent-color:#E8B23D">
     <div class="day-top">
-      <p class="day-focus">Foco: <strong>quadríceps, peito e tríceps</strong></p>
-      <span><span class="progress" data-progress>0/6</span><button class="reset-btn" data-reset>Limpar</button></span>
+      <p class="day-focus">Foco: <strong>Superior A · peito, costas e ombro</strong></p>
+      <span><span class="progress" data-progress>0/9</span><button class="reset-btn" data-reset>Limpar</button></span>
     </div>
-
+    <p class="day-meta">≈ 46 min · exercícios com A/B são feitos em sequência, sem descanso entre eles</p>
     <div class="complete-row">
       <p class="count"><strong data-complete-count>0</strong>vezes concluído</p>
       <button class="complete-btn" data-complete>Concluir treino</button>
     </div>
-
-    <div class="card" data-ex="seg-1" data-category="quad">
-      <div class="icon-box"><svg viewBox="0 0 100 100"><g class="anim-push">
-        <rect x="15" y="45" width="18" height="10" rx="2" fill="#8B9096"/>
-        <rect x="33" y="42" width="6" height="16" fill="#E8B23D"/>
-        <rect x="39" y="30" width="6" height="40" fill="#E8B23D"/>
-      </g></svg></div>
-      <div class="card-body"><p class="name">Leg press</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="seg-1" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select></div>
+    
+    <div class="card info" data-ex="p2-seg-w" data-skip="1">
+      <div class="icon-box" data-icon="custom"></div>
+      <div class="card-body"><p class="name">Aquecimento · 6 min</p><p class="note">3 min de remo ou elíptico leve, rotação externa com elástico 1×15 e 2 séries leves do supino (50% e 70% da carga de trabalho).</p></div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="seg-2" data-category="quad">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="30" x2="50" y2="55" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge"><line x1="50" y1="55" x2="50" y2="80" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Cadeira extensora</p><p class="sets">3 séries × 10–15</p><select class="swap-select" data-slot="seg-2" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-seg-1" data-category="peito" data-goal-sets="4 séries × 6–10" data-rest="0">
+      <div class="icon-box" data-icon="push"></div>
+      <div class="card-body">
+        <p class="name">Supino reto com halteres</p>
+        <p class="sets">4 séries × 6–10</p>
+        <p class="note"><span class="pair-tag">A1</span>RIR 1–2 · desça em 2 s e suba forte · escápulas fixas no banco · vá direto para o A2.</p>
+        <select class="swap-select" data-slot="p2-seg-1" data-category="peito"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="seg-3" data-category="peito">
-      <div class="icon-box"><svg viewBox="0 0 100 100"><g class="anim-push">
-        <rect x="18" y="46" width="16" height="8" rx="2" fill="#8B9096"/>
-        <rect x="34" y="42" width="6" height="16" fill="#E8B23D"/>
-        <rect x="40" y="34" width="30" height="6" rx="2" fill="#E8B23D"/>
-      </g></svg></div>
-      <div class="card-body"><p class="name">Supino reto (máquina ou halteres)</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="seg-3" data-category="peito"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-seg-2" data-category="costas" data-goal-sets="4 séries × 8–12" data-rest="90">
+      <div class="icon-box" data-icon="pull"></div>
+      <div class="card-body">
+        <p class="name">Remada sentada (triângulo)</p>
+        <p class="sets">4 séries × 8–12</p>
+        <p class="note"><span class="pair-tag">A2</span>Puxe o cotovelo para trás sem balançar o tronco · pausa de 1 s ao contrair · descanso 90 s.</p>
+        <select class="swap-select" data-slot="p2-seg-2" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="seg-4" data-category="peito">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="5" fill="#8B9096"/>
-        <g class="anim-fly-l"><line x1="50" y1="50" x2="20" y2="50" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-        <g class="anim-fly-r"><line x1="50" y1="50" x2="80" y2="50" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Crucifixo na máquina</p><p class="sets">2 séries × 10–15</p><select class="swap-select" data-slot="seg-4" data-category="peito"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-seg-3" data-category="ombro" data-goal-sets="3 séries × 8–12" data-rest="0">
+      <div class="icon-box" data-icon="vpulse"></div>
+      <div class="card-body">
+        <p class="name">Desenvolvimento com halteres</p>
+        <p class="sets">3 séries × 8–12</p>
+        <p class="note"><span class="pair-tag">B1</span>Sentado com as costas apoiadas · não trave o cotovelo em cima · vá direto para o B2.</p>
+        <select class="swap-select" data-slot="p2-seg-3" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="seg-5" data-category="ombro">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="50" cy="70" r="5" fill="#8B9096"/>
-        <g class="anim-raise"><line x1="50" y1="70" x2="50" y2="30" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Elevação lateral</p><p class="sets">2 séries × 12–15</p><select class="swap-select" data-slot="seg-5" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-seg-4" data-category="costas" data-goal-sets="3 séries × 8–12" data-rest="90">
+      <div class="icon-box" data-icon="pull"></div>
+      <div class="card-body">
+        <p class="name">Puxada pela frente</p>
+        <p class="sets">3 séries × 8–12</p>
+        <p class="note"><span class="pair-tag">B2</span>Peito em direção à barra, cotovelos para o chão · descanso 90 s.</p>
+        <select class="swap-select" data-slot="p2-seg-4" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="seg-6" data-category="triceps">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="20" x2="50" y2="45" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge" style="transform-origin:50% 45%"><line x1="50" y1="45" x2="50" y2="80" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Tríceps na corda</p><p class="sets">3 séries × 10–15</p><select class="swap-select" data-slot="seg-6" data-category="triceps"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-seg-5" data-category="ombro" data-goal-sets="3 séries × 12–15" data-rest="0">
+      <div class="icon-box" data-icon="raise"></div>
+      <div class="card-body">
+        <p class="name">Elevação lateral</p>
+        <p class="sets">3 séries × 12–15</p>
+        <p class="note"><span class="pair-tag">C1</span>Leve inclinação à frente, cotovelo semiflexionado · pode ir até RIR 0–1.</p>
+        <select class="swap-select" data-slot="p2-seg-5" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-seg-6" data-category="ombro" data-goal-sets="3 séries × 12–15" data-rest="60">
+      <div class="icon-box" data-icon="pull"></div>
+      <div class="card-body">
+        <p class="name">Face pull (corda)</p>
+        <p class="sets">3 séries × 12–15</p>
+        <p class="note"><span class="pair-tag">C2</span>Corda na altura do rosto, abra as mãos ao puxar · saúde do ombro · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-seg-6" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-seg-7" data-category="triceps" data-goal-sets="2 séries × 10–15" data-rest="0">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Tríceps na corda</p>
+        <p class="sets">2 séries × 10–15</p>
+        <p class="note"><span class="pair-tag">D1</span>Cotovelos fixos ao lado do corpo · vá direto para o D2.</p>
+        <select class="swap-select" data-slot="p2-seg-7" data-category="triceps"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-seg-8" data-category="biceps" data-goal-sets="2 séries × 10–15" data-rest="60">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Rosca direta</p>
+        <p class="sets">2 séries × 10–15</p>
+        <p class="note"><span class="pair-tag">D2</span>Sem balançar o tronco · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-seg-8" data-category="biceps"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
@@ -611,67 +691,78 @@
   <!-- TERÇA -->
   <section class="day-panel" data-day="ter" style="--accent-color:#6E9BC4">
     <div class="day-top">
-      <p class="day-focus">Foco: <strong>posterior, glúteos, costas e bíceps</strong></p>
-      <span><span class="progress" data-progress>0/6</span><button class="reset-btn" data-reset>Limpar</button></span>
+      <p class="day-focus">Foco: <strong>Inferior A · quadríceps e glúteo</strong></p>
+      <span><span class="progress" data-progress>0/7</span><button class="reset-btn" data-reset>Limpar</button></span>
     </div>
-
+    <p class="day-meta">≈ 47 min · base de força do dia: agachamento</p>
     <div class="complete-row">
       <p class="count"><strong data-complete-count>0</strong>vezes concluído</p>
       <button class="complete-btn" data-complete>Concluir treino</button>
     </div>
-
-    <div class="card" data-ex="ter-1" data-category="gluteo">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <rect x="20" y="70" width="60" height="6" fill="#33383D"/>
-        <g class="anim-vpulse"><rect x="30" y="45" width="40" height="14" rx="4" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Elevação pélvica</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="ter-1" data-category="gluteo"><option value="" selected disabled>Trocar exercício</option></select></div>
+    
+    <div class="card info" data-ex="p2-ter-w" data-skip="1">
+      <div class="icon-box" data-icon="custom"></div>
+      <div class="card-body"><p class="name">Aquecimento · 6 min</p><p class="note">3 min de bike, 10 agachamentos sem carga, 10 pontes de glúteo, mobilidade de tornozelo e 2 séries leves do agachamento.</p></div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="ter-2" data-category="posterior">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="30" x2="50" y2="55" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge"><line x1="50" y1="55" x2="50" y2="80" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Mesa ou cadeira flexora</p><p class="sets">3 séries × 10–15</p><select class="swap-select" data-slot="ter-2" data-category="posterior"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-ter-1" data-category="quad" data-goal-sets="4 séries × 6–10" data-rest="120">
+      <div class="icon-box" data-icon="squat"></div>
+      <div class="card-body">
+        <p class="name">Agachamento livre</p>
+        <p class="sets">4 séries × 6–10</p>
+        <p class="note">Barra nas costas ou goblet com halter · descida de 2–3 s, joelhos na linha dos pés, tronco firme · descanso 2 min.</p>
+        <select class="swap-select" data-slot="p2-ter-1" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="ter-3" data-category="panturrilha">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <rect x="35" y="60" width="30" height="10" fill="#33383D"/>
-        <g class="anim-vpulse" style="animation-duration:1s"><rect x="42" y="35" width="16" height="26" rx="3" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Panturrilha sentada</p><p class="sets">3 séries × 12–20</p><select class="swap-select" data-slot="ter-3" data-category="panturrilha"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-ter-2" data-category="quad" data-goal-sets="3 séries × 10–12" data-rest="75">
+      <div class="icon-box" data-icon="push"></div>
+      <div class="card-body">
+        <p class="name">Leg press</p>
+        <p class="sets">3 séries × 10–12</p>
+        <p class="note">Pés na largura dos ombros · quadril colado no banco, sem travar o joelho · descanso 75 s.</p>
+        <select class="swap-select" data-slot="p2-ter-2" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="ter-4" data-category="costas">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="75" cy="30" r="5" fill="#8B9096"/>
-        <line x1="75" y1="30" x2="75" y2="75" stroke="#33383D" stroke-width="4"/>
-        <g class="anim-pull"><rect x="55" y="30" width="14" height="6" rx="2" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Puxada pela frente</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="ter-4" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-ter-3" data-category="quad" data-goal-sets="3 séries × 10–12 por perna" data-rest="75">
+      <div class="icon-box" data-icon="squat"></div>
+      <div class="card-body">
+        <p class="name">Afundo</p>
+        <p class="sets">3 séries × 10–12 por perna</p>
+        <p class="note">Passo longo, joelho da frente acompanha o pé, tronco ereto · descanso 75 s.</p>
+        <select class="swap-select" data-slot="p2-ter-3" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="ter-5" data-category="costas">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="30" cy="50" r="5" fill="#8B9096"/>
-        <g class="anim-pull" style="animation-direction:reverse"><rect x="45" y="47" width="20" height="6" rx="2" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Remada sentada</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="ter-5" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-ter-4" data-category="quad" data-goal-sets="3 séries × 12–15" data-rest="45">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Cadeira extensora</p>
+        <p class="sets">3 séries × 12–15</p>
+        <p class="note">Pausa de 1 s no topo · pode ir até RIR 0–1 · descanso 45 s.</p>
+        <select class="swap-select" data-slot="p2-ter-4" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="ter-6" data-category="biceps">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="20" x2="50" y2="45" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge" style="transform-origin:50% 45%"><line x1="50" y1="45" x2="50" y2="80" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Rosca direta</p><p class="sets">2 séries × 10–15</p><select class="swap-select" data-slot="ter-6" data-category="biceps"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-ter-5" data-category="panturrilha" data-goal-sets="4 séries × 10–15" data-rest="45">
+      <div class="icon-box" data-icon="vpulse"></div>
+      <div class="card-body">
+        <p class="name">Panturrilha em pé</p>
+        <p class="sets">4 séries × 10–15</p>
+        <p class="note">Amplitude total: desça até alongar e suba na ponta dos pés com pausa de 1 s · descanso 45 s.</p>
+        <select class="swap-select" data-slot="p2-ter-5" data-category="panturrilha"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-ter-6" data-category="core" data-goal-sets="3 séries × 30–45 s" data-rest="45">
+      <div class="icon-box" data-icon="core"></div>
+      <div class="card-body">
+        <p class="name">Prancha</p>
+        <p class="sets">3 séries × 30–45 s</p>
+        <p class="note">Quadril alinhado e abdômen contraído · pare ao perder a postura · descanso 45 s.</p>
+        <select class="swap-select" data-slot="p2-ter-6" data-category="core"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
@@ -679,69 +770,83 @@
   <!-- QUINTA -->
   <section class="day-panel" data-day="qui" style="--accent-color:#E8B23D">
     <div class="day-top">
-      <p class="day-focus">Foco: <strong>quadríceps, peito e ombros</strong></p>
-      <span><span class="progress" data-progress>0/6</span><button class="reset-btn" data-reset>Limpar</button></span>
+      <p class="day-focus">Foco: <strong>Superior B + corrida leve</strong></p>
+      <span><span class="progress" data-progress>0/7</span><button class="reset-btn" data-reset>Limpar</button></span>
     </div>
-
+    <p class="day-meta">≈ 30 min de musculação + 17–20 min de corrida leve (aba Corrida) = até 50 min</p>
     <div class="complete-row">
       <p class="count"><strong data-complete-count>0</strong>vezes concluído</p>
       <button class="complete-btn" data-complete>Concluir treino</button>
     </div>
-
-    <div class="card" data-ex="qui-1" data-category="quad">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <rect x="30" y="75" width="40" height="6" fill="#33383D"/>
-        <g class="anim-squat"><rect x="40" y="35" width="20" height="35" rx="4" fill="#E8B23D"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Agachamento no Smith</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="qui-1" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="run-card run-link">
+      <h3>🏃 Corrida leve depois do treino</h3>
+      <p class="run-muted">Feche o dia com 15–18 min de corrida leve (ritmo de conversa). A sessão do dia está na aba Corrida, com cronômetro e avisos.</p>
+      <div class="run-btns"><button class="primary" data-goto-run>Abrir aba Corrida</button></div>
+    </div>
+    
+    <div class="card info" data-ex="p2-qui-w" data-skip="1">
+      <div class="icon-box" data-icon="custom"></div>
+      <div class="card-body"><p class="name">Aquecimento · 4 min</p><p class="note">3 min leves (remo ou elíptico) e 2 séries leves do supino inclinado.</p></div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="qui-2" data-category="quad">
-      <div class="icon-box"><svg viewBox="0 0 100 100"><g class="anim-push">
-        <rect x="15" y="45" width="18" height="10" rx="2" fill="#8B9096"/>
-        <rect x="33" y="42" width="6" height="16" fill="#E8B23D"/>
-        <rect x="39" y="30" width="6" height="40" fill="#E8B23D"/>
-      </g></svg></div>
-      <div class="card-body"><p class="name">Leg press unilateral</p><p class="sets">3 séries × 10–12 por perna</p><select class="swap-select" data-slot="qui-2" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-qui-1" data-category="peito" data-goal-sets="3 séries × 8–12" data-rest="0">
+      <div class="icon-box" data-icon="push"></div>
+      <div class="card-body">
+        <p class="name">Supino inclinado com halteres</p>
+        <p class="sets">3 séries × 8–12</p>
+        <p class="note"><span class="pair-tag">A1</span>Banco a 30°, desça até a linha do peito · RIR 1–2 · vá direto para o A2.</p>
+        <select class="swap-select" data-slot="p2-qui-1" data-category="peito"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="qui-3" data-category="quad">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="30" x2="50" y2="55" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge"><line x1="50" y1="55" x2="50" y2="80" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Cadeira extensora</p><p class="sets">2 séries × 12–15</p><select class="swap-select" data-slot="qui-3" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-qui-2" data-category="costas" data-goal-sets="3 séries × 8–12" data-rest="60">
+      <div class="icon-box" data-icon="pull"></div>
+      <div class="card-body">
+        <p class="name">Puxada com pegada neutra</p>
+        <p class="sets">3 séries × 8–12</p>
+        <p class="note"><span class="pair-tag">A2</span>Cotovelos para baixo e para trás · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-qui-2" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="qui-4" data-category="peito">
-      <div class="icon-box"><svg viewBox="0 0 100 100"><g class="anim-push">
-        <rect x="18" y="55" width="16" height="8" rx="2" fill="#8B9096"/>
-        <rect x="34" y="48" width="6" height="18" fill="#E8B23D"/>
-        <rect x="40" y="28" width="30" height="6" rx="2" fill="#E8B23D"/>
-      </g></svg></div>
-      <div class="card-body"><p class="name">Supino inclinado</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="qui-4" data-category="peito"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-qui-3" data-category="costas" data-goal-sets="3 séries × 10–12 por lado" data-rest="0">
+      <div class="icon-box" data-icon="pull"></div>
+      <div class="card-body">
+        <p class="name">Remada unilateral com halter</p>
+        <p class="sets">3 séries × 10–12 por lado</p>
+        <p class="note"><span class="pair-tag">B1</span>Mão apoiada no banco, coluna neutra, puxe em direção ao quadril · vá direto para o B2.</p>
+        <select class="swap-select" data-slot="p2-qui-3" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="qui-5" data-category="ombro">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="50" cy="70" r="5" fill="#8B9096"/>
-        <line x1="50" y1="70" x2="50" y2="35" stroke="#33383D" stroke-width="4"/>
-        <g class="anim-vpulse"><rect x="38" y="20" width="24" height="8" rx="2" fill="#E8B23D"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Desenvolvimento na máquina</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="qui-5" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-qui-4" data-category="ombro" data-goal-sets="3 séries × 12–15" data-rest="60">
+      <div class="icon-box" data-icon="fly"></div>
+      <div class="card-body">
+        <p class="name">Crucifixo inverso (peck deck)</p>
+        <p class="sets">3 séries × 12–15</p>
+        <p class="note"><span class="pair-tag">B2</span>Trabalha o deltoide posterior e a postura · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-qui-4" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="qui-6" data-category="ombro">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="50" cy="70" r="5" fill="#8B9096"/>
-        <g class="anim-raise"><line x1="50" y1="70" x2="50" y2="30" stroke="#E8B23D" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Elevação lateral</p><p class="sets">2 séries × 12–15</p><select class="swap-select" data-slot="qui-6" data-category="ombro"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-qui-5" data-category="biceps" data-goal-sets="2 séries × 10–12" data-rest="0">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Rosca martelo</p>
+        <p class="sets">2 séries × 10–12</p>
+        <p class="note"><span class="pair-tag">C1</span>Punhos neutros, sem balanço · vá direto para o C2.</p>
+        <select class="swap-select" data-slot="p2-qui-5" data-category="biceps"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-qui-6" data-category="triceps" data-goal-sets="2 séries × 10–12" data-rest="60">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Tríceps francês ou na polia</p>
+        <p class="sets">2 séries × 10–12</p>
+        <p class="note"><span class="pair-tag">C2</span>Cotovelos apontando para frente · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-qui-6" data-category="triceps"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
@@ -749,81 +854,103 @@
   <!-- SEXTA -->
   <section class="day-panel" data-day="sex" style="--accent-color:#6E9BC4">
     <div class="day-top">
-      <p class="day-focus">Foco: <strong>posterior, glúteos, costas e braços</strong></p>
-      <span><span class="progress" data-progress>0/6</span><button class="reset-btn" data-reset>Limpar</button></span>
+      <p class="day-focus">Foco: <strong>Inferior B · posterior e glúteo</strong></p>
+      <span><span class="progress" data-progress>0/7</span><button class="reset-btn" data-reset>Limpar</button></span>
     </div>
-
+    <p class="day-meta">≈ 47 min · base de força do dia: stiff e elevação pélvica</p>
     <div class="complete-row">
       <p class="count"><strong data-complete-count>0</strong>vezes concluído</p>
       <button class="complete-btn" data-complete>Concluir treino</button>
     </div>
-
-    <div class="card" data-ex="sex-1" data-category="posterior">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="50" cy="25" r="6" fill="#8B9096"/>
-        <line x1="50" y1="31" x2="50" y2="55" stroke="#8B9096" stroke-width="5"/>
-        <g class="anim-hiphinge"><line x1="50" y1="55" x2="50" y2="85" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Stiff com halteres</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="sex-1" data-category="posterior"><option value="" selected disabled>Trocar exercício</option></select></div>
+    
+    <div class="card info" data-ex="p2-sex-w" data-skip="1">
+      <div class="icon-box" data-icon="custom"></div>
+      <div class="card-body"><p class="name">Aquecimento · 6 min</p><p class="note">3 min de bike, 10 pontes de glúteo, 10 good-mornings sem carga e 2 séries leves do stiff.</p></div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="sex-2" data-category="posterior">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="30" x2="50" y2="55" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge"><line x1="50" y1="55" x2="50" y2="80" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Cadeira flexora</p><p class="sets">3 séries × 10–15</p><select class="swap-select" data-slot="sex-2" data-category="posterior"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-sex-1" data-category="posterior" data-goal-sets="4 séries × 8–10" data-rest="120">
+      <div class="icon-box" data-icon="hiphinge"></div>
+      <div class="card-body">
+        <p class="name">Stiff com barra</p>
+        <p class="sets">4 séries × 8–10</p>
+        <p class="note">Quadril para trás, barra rente às pernas, coluna neutra · sinta alongar o posterior · descanso 2 min.</p>
+        <select class="swap-select" data-slot="p2-sex-1" data-category="posterior"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="sex-3" data-category="gluteo">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <rect x="20" y="70" width="60" height="6" fill="#33383D"/>
-        <g class="anim-vpulse"><rect x="30" y="45" width="40" height="14" rx="4" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Elevação pélvica</p><p class="sets">3 séries × 10–12</p><select class="swap-select" data-slot="sex-3" data-category="gluteo"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-sex-2" data-category="gluteo" data-goal-sets="4 séries × 8–12" data-rest="90">
+      <div class="icon-box" data-icon="vpulse"></div>
+      <div class="card-body">
+        <p class="name">Elevação pélvica</p>
+        <p class="sets">4 séries × 8–12</p>
+        <p class="note">Queixo no peito, pausa de 1–2 s no topo apertando o glúteo, sem hiperestender a lombar · descanso 90 s.</p>
+        <select class="swap-select" data-slot="p2-sex-2" data-category="gluteo"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="sex-4" data-category="costas">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <circle cx="75" cy="30" r="5" fill="#8B9096"/>
-        <line x1="75" y1="30" x2="75" y2="75" stroke="#33383D" stroke-width="4"/>
-        <g class="anim-pull"><rect x="55" y="30" width="14" height="6" rx="2" fill="#6E9BC4"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Puxada com pegada neutra</p><p class="sets">3 séries × 8–12</p><select class="swap-select" data-slot="sex-4" data-category="costas"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-sex-3" data-category="posterior" data-goal-sets="3 séries × 10–15" data-rest="60">
+      <div class="icon-box" data-icon="hinge"></div>
+      <div class="card-body">
+        <p class="name">Mesa flexora</p>
+        <p class="sets">3 séries × 10–15</p>
+        <p class="note">Descida lenta de 3 s · descanso 60 s.</p>
+        <select class="swap-select" data-slot="p2-sex-3" data-category="posterior"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="sex-5" data-category="biceps">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="20" x2="50" y2="45" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge" style="transform-origin:50% 45%"><line x1="50" y1="45" x2="50" y2="80" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Rosca martelo</p><p class="sets">2 séries × 10–15</p><select class="swap-select" data-slot="sex-5" data-category="biceps"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-sex-4" data-category="quad" data-goal-sets="3 séries × 10–12" data-rest="90">
+      <div class="icon-box" data-icon="push"></div>
+      <div class="card-body">
+        <p class="name">Hack machine</p>
+        <p class="sets">3 séries × 10–12</p>
+        <p class="note">Pés baixos para enfatizar o quadríceps · sem travar o joelho · descanso 90 s.</p>
+        <select class="swap-select" data-slot="p2-sex-4" data-category="quad"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
-
-    <div class="card" data-ex="sex-6" data-category="triceps">
-      <div class="icon-box"><svg viewBox="0 0 100 100">
-        <line x1="50" y1="20" x2="50" y2="45" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/>
-        <g class="anim-hinge" style="transform-origin:50% 45%"><line x1="50" y1="45" x2="50" y2="80" stroke="#6E9BC4" stroke-width="6" stroke-linecap="round"/></g>
-      </svg></div>
-      <div class="card-body"><p class="name">Tríceps francês ou na polia</p><p class="sets">2 séries × 10–15</p><select class="swap-select" data-slot="sex-6" data-category="triceps"><option value="" selected disabled>Trocar exercício</option></select></div>
+    <div class="card" data-ex="p2-sex-5" data-category="panturrilha" data-goal-sets="3 séries × 12–20" data-rest="0">
+      <div class="icon-box" data-icon="vpulse"></div>
+      <div class="card-body">
+        <p class="name">Panturrilha sentada</p>
+        <p class="sets">3 séries × 12–20</p>
+        <p class="note"><span class="pair-tag">C1</span>Pausa de 1 s no topo · vá direto para o C2.</p>
+        <select class="swap-select" data-slot="p2-sex-5" data-category="panturrilha"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="card" data-ex="p2-sex-6" data-category="core" data-goal-sets="3 séries × 10–15" data-rest="45">
+      <div class="icon-box" data-icon="core"></div>
+      <div class="card-body">
+        <p class="name">Elevação de pernas</p>
+        <p class="sets">3 séries × 10–15</p>
+        <p class="note"><span class="pair-tag">C2</span>Sem balançar o quadril · descanso 45 s.</p>
+        <select class="swap-select" data-slot="p2-sex-6" data-category="core"><option value="" selected disabled>Trocar exercício</option></select>
+      </div>
       <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
 
-  <!-- QUARTA (livre) -->
-  <section class="day-panel" data-day="qua" style="--accent-color:#9BA1A6">
+  <!-- QUARTA -->
+  <section class="day-panel" data-day="qua" style="--accent-color:#7FB77E">
     <div class="day-top">
-      <p class="day-focus">Foco: <strong>a definir</strong></p>
-      <span><span class="progress" data-progress>0/0</span><button class="reset-btn" data-reset>Limpar</button></span>
+      <p class="day-focus">Foco: <strong>Corrida principal da semana</strong></p>
+      <span><span class="progress" data-progress>0/1</span><button class="reset-btn" data-reset>Limpar</button></span>
     </div>
+    <p class="day-meta">até 50 min · alterna corrida contínua leve e intervalos fortes</p>
     <div class="complete-row">
       <p class="count"><strong data-complete-count>0</strong>vezes concluído</p>
       <button class="complete-btn" data-complete>Concluir treino</button>
+    </div>
+    <div class="run-card run-link">
+      <h3>🏃 Corrida do dia</h3>
+      <p class="run-muted">A sessão de hoje está na aba Corrida, com aquecimento, intervalos, cronômetro e avisos de bip e vibração.</p>
+      <div class="run-btns"><button class="primary" data-goto-run>Abrir aba Corrida</button></div>
+    </div>
+
+    <div class="card info" data-ex="p2-qua-m" data-skip="1">
+      <div class="icon-box" data-icon="custom"></div>
+      <div class="card-body"><p class="name">Mobilidade pós-corrida · 5 min</p><p class="note">Alongue panturrilha, posterior de coxa, quadríceps e flexor de quadril, 30 s por lado. Respire fundo e solte os ombros.</p></div>
+      <button class="check" data-check><svg viewBox="0 0 24 24" fill="none"><path d="M4 12l5 5 11-11" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </div>
   </section>
 
@@ -855,7 +982,7 @@
   <section class="run-panel" id="runPanel" style="--accent-color:#7FB77E">
     <div class="day-top">
       <p class="day-focus">Meta: <strong>correr 10 km</strong></p>
-      <span class="progress" id="runWeekLabel">Semana 1 de 16</span>
+      <span class="progress" id="runWeekLabel">Semana 1 de 12</span>
     </div>
 
     <div class="run-card" id="runToday"></div>
@@ -886,14 +1013,14 @@
       </div>
     </div>
 
+    <div class="run-card" id="runLong"></div>
     <div class="run-card" id="runStats"></div>
     <div class="run-card" id="runHistory"></div>
 
     <div class="run-card">
-      <h3>Dicas para começar</h3>
-      <p class="run-muted">Corra em ritmo leve: você deve conseguir falar frases curtas. Se faltar ar, caminhe mais.</p>
-      <p class="run-muted">Com 2 dias por semana, deixe um dia de intervalo entre as corridas. Para quem treina musculação de segunda, terça, quinta e sexta, quarta e sábado costumam encaixar bem.</p>
-      <p class="run-muted">Se uma semana ficar pesada, repita a semana antes de avançar (botão "Voltar 1 semana"). Pare e procure um médico se sentir dor forte, tontura ou falta de ar fora do normal. Se você está sedentário ou tem alguma condição de saúde, converse com um médico antes de começar.</p>
+      <h3>Como a corrida entra na semana</h3>
+      <p class="run-muted">Quarta é a corrida principal (alterna contínuo leve e intervalos fortes). Quinta é uma corrida leve de 15 a 18 min depois do treino de superiores. Corra em ritmo leve: você deve conseguir falar frases curtas. "Forte" é um esforço 7–8 de 10, em que você fala poucas palavras.</p>
+      <p class="run-muted">Se uma semana ficar pesada, repita a semana antes de avançar (botão "Voltar 1 semana"). Pare e procure um médico se sentir dor forte, tontura ou falta de ar fora do normal.</p>
     </div>
   </section>
 
@@ -991,9 +1118,10 @@
     }
   }
 
-  const DAY_COLOR = { seg:'#E8B23D', ter:'#6E9BC4', qua:'#9BA1A6', qui:'#E8B23D', sex:'#6E9BC4', sab:'#9BA1A6', dom:'#9BA1A6' };
+  const DAY_COLOR = { seg:'#E8B23D', ter:'#6E9BC4', qua:'#7FB77E', qui:'#E8B23D', sex:'#6E9BC4', sab:'#9BA1A6', dom:'#9BA1A6' };
 
   const ICON_BUILDERS = {
+    core: (c) => `<rect x="15" y="68" width="70" height="6" fill="#33383D"/><g class="anim-vpulse"><rect x="22" y="52" width="56" height="10" rx="5" fill="${c}"/></g>`,
     custom: (c) => `<circle cx="28" cy="50" r="9" fill="${c}"/><circle cx="72" cy="50" r="9" fill="${c}"/><line x1="28" y1="50" x2="72" y2="50" stroke="${c}" stroke-width="6"/>`,
     push: (c) => `<g class="anim-push"><rect x="15" y="45" width="18" height="10" rx="2" fill="#8B9096"/><rect x="33" y="42" width="6" height="16" fill="${c}"/><rect x="39" y="30" width="6" height="40" fill="${c}"/></g>`,
     hinge: (c) => `<line x1="50" y1="30" x2="50" y2="55" stroke="#8B9096" stroke-width="6" stroke-linecap="round"/><g class="anim-hinge"><line x1="50" y1="55" x2="50" y2="80" stroke="${c}" stroke-width="6" stroke-linecap="round"/></g>`,
@@ -1009,6 +1137,11 @@
     return `<svg viewBox="0 0 100 100">${ICON_BUILDERS[type](color)}</svg>`;
   }
 
+  document.querySelectorAll('.icon-box[data-icon]').forEach(box => {
+    const p = box.closest('.day-panel');
+    box.innerHTML = renderIconSVG(box.dataset.icon, p ? DAY_COLOR[p.dataset.day] : '#E8B23D');
+  });
+
   const EXERCISE_LIBRARY = {
     quad: [
       { name:'Leg press', sets:'3 séries × 8–12', icon:'push' },
@@ -1017,14 +1150,17 @@
       { name:'Agachamento no Smith', sets:'3 séries × 8–12', icon:'squat' },
       { name:'Agachamento livre', sets:'3 séries × 8–12', icon:'squat' },
       { name:'Afundo', sets:'3 séries × 10–12 por perna', icon:'squat' },
-      { name:'Hack machine', sets:'3 séries × 8–12', icon:'push' }
+      { name:'Hack machine', sets:'3 séries × 8–12', icon:'push' },
+      { name:'Agachamento búlgaro', sets:'3 séries × 8–12 por perna', icon:'squat' }
     ],
     peito: [
       { name:'Supino reto (máquina ou halteres)', sets:'3 séries × 8–12', icon:'push' },
       { name:'Supino inclinado', sets:'3 séries × 8–12', icon:'push' },
       { name:'Crucifixo na máquina', sets:'2 séries × 10–15', icon:'fly' },
       { name:'Crossover', sets:'3 séries × 10–15', icon:'fly' },
-      { name:'Peck deck', sets:'3 séries × 10–15', icon:'fly' }
+      { name:'Peck deck', sets:'3 séries × 10–15', icon:'fly' },
+      { name:'Supino reto com halteres', sets:'4 séries × 6–10', icon:'push' },
+      { name:'Supino inclinado com halteres', sets:'3 séries × 8–12', icon:'push' }
     ],
     triceps: [
       { name:'Tríceps na corda', sets:'3 séries × 10–15', icon:'hinge' },
@@ -1036,13 +1172,16 @@
       { name:'Elevação lateral', sets:'2 séries × 12–15', icon:'raise' },
       { name:'Desenvolvimento na máquina', sets:'3 séries × 8–12', icon:'vpulse' },
       { name:'Desenvolvimento com halteres', sets:'3 séries × 8–12', icon:'vpulse' },
-      { name:'Elevação frontal', sets:'2 séries × 12–15', icon:'raise' }
+      { name:'Elevação frontal', sets:'2 séries × 12–15', icon:'raise' },
+      { name:'Crucifixo inverso (peck deck)', sets:'3 séries × 12–15', icon:'fly' },
+      { name:'Face pull (corda)', sets:'3 séries × 12–15', icon:'pull' }
     ],
     posterior: [
       { name:'Mesa ou cadeira flexora', sets:'3 séries × 10–15', icon:'hinge' },
       { name:'Cadeira flexora', sets:'3 séries × 10–15', icon:'hinge' },
       { name:'Stiff com halteres', sets:'3 séries × 8–12', icon:'hiphinge' },
-      { name:'Stiff com barra', sets:'3 séries × 8–12', icon:'hiphinge' }
+      { name:'Stiff com barra', sets:'3 séries × 8–12', icon:'hiphinge' },
+      { name:'Mesa flexora', sets:'3 séries × 10–15', icon:'hinge' }
     ],
     gluteo: [
       { name:'Elevação pélvica', sets:'3 séries × 8–12', icon:'vpulse' },
@@ -1055,7 +1194,10 @@
       { name:'Puxada com pegada neutra', sets:'3 séries × 8–12', icon:'pull' },
       { name:'Remada sentada', sets:'3 séries × 8–12', icon:'pull' },
       { name:'Remada curvada', sets:'3 séries × 8–12', icon:'hiphinge' },
-      { name:'Pulldown unilateral', sets:'3 séries × 10–12 por lado', icon:'pull' }
+      { name:'Pulldown unilateral', sets:'3 séries × 10–12 por lado', icon:'pull' },
+      { name:'Remada unilateral com halter', sets:'3 séries × 10–12 por lado', icon:'pull' },
+      { name:'Barra fixa assistida', sets:'3 séries × 6–10', icon:'pull' },
+      { name:'Remada sentada (triângulo)', sets:'4 séries × 8–12', icon:'pull' }
     ],
     biceps: [
       { name:'Rosca direta', sets:'2 séries × 10–15', icon:'hinge' },
@@ -1067,6 +1209,12 @@
       { name:'Panturrilha sentada', sets:'3 séries × 12–20', icon:'vpulse' },
       { name:'Panturrilha em pé', sets:'3 séries × 12–20', icon:'vpulse' },
       { name:'Panturrilha no leg press', sets:'3 séries × 12–20', icon:'vpulse' }
+    ],
+    core: [
+      { name:'Prancha', sets:'3 séries × 30–45 s', icon:'core' },
+      { name:'Prancha lateral', sets:'3 séries × 20–30 s por lado', icon:'core' },
+      { name:'Elevação de pernas', sets:'3 séries × 10–15', icon:'core' },
+      { name:'Abdominal na polia', sets:'3 séries × 12–15', icon:'core' }
     ]
   };
 
@@ -1118,7 +1266,10 @@
       if(!card) return;
       const cat = card.dataset.category;
       const entry = EXERCISE_LIBRARY[cat] && EXERCISE_LIBRARY[cat][swaps[slot]];
-      if(entry) applyExercise(card, entry, color);
+      if(entry){
+        applyExercise(card, entry, color);
+        if(card.dataset.goalSets) card.querySelector('.sets').textContent = card.dataset.goalSets;
+      }
     });
   }
 
@@ -1186,7 +1337,8 @@
     gluteo: 'Glúteos',
     costas: 'Costas',
     biceps: 'Bíceps',
-    panturrilha: 'Panturrilha'
+    panturrilha: 'Panturrilha',
+    core: 'Core / abdômen'
   };
 
   function buildLibrarySelectOptionsHTML(){
@@ -1305,6 +1457,7 @@
           <label class="chip"><input type="checkbox" value="ombro"><span>Ombro</span></label>
           <label class="chip"><input type="checkbox" value="triceps"><span>Tríceps</span></label>
           <label class="chip"><input type="checkbox" value="biceps"><span>Bíceps</span></label>
+          <label class="chip"><input type="checkbox" value="core"><span>Core</span></label>
         </div>
         <p class="add-or">Objetivo do treino:</p>
         <div class="chips">
@@ -1550,7 +1703,7 @@
 
   function decorateCard(card){
     const body = card.querySelector('.card-body');
-    if(!body || body.querySelector('[data-log-toggle]')) return;
+    if(!body || card.dataset.skip || body.querySelector('[data-log-toggle]')) return;
     const btn = document.createElement('button');
     btn.className = 'log-toggle';
     btn.setAttribute('data-log-toggle', '');
@@ -1742,7 +1895,9 @@
         const reps = row.querySelector('[data-reps]');
         if(!kg.value && row.dataset.prevKg) kg.value = row.dataset.prevKg;
         if(!reps.value && row.dataset.prevReps) reps.value = row.dataset.prevReps;
-        startRest(restSecFor(dayOf(card)));
+        const cr = card.dataset.rest;
+        if(cr !== undefined && cr !== ''){ if(Number(cr) > 0) startRest(Number(cr)); }
+        else startRest(restSecFor(dayOf(card)));
       }
       persistLog(card);
       const rows = Array.from(card.querySelectorAll('.log-row'));
@@ -1788,16 +1943,17 @@
 
 
   // ---- gerar treino por grupos musculares ----
-  const GEN_ORDER = ['perna', 'peito', 'costas', 'ombro', 'triceps', 'biceps'];
+  const GEN_ORDER = ['perna', 'peito', 'costas', 'ombro', 'triceps', 'biceps', 'core'];
   const GEN_PLAN = {
     perna:   [['quad', 2], ['posterior', 1], ['gluteo', 1], ['panturrilha', 1]],
     peito:   [['peito', 3]],
     costas:  [['costas', 3]],
     ombro:   [['ombro', 2]],
     triceps: [['triceps', 2]],
-    biceps:  [['biceps', 2]]
+    biceps:  [['biceps', 2]],
+    core:    [['core', 2]]
   };
-  const GEN_LABEL = { perna: 'perna', peito: 'peito', costas: 'costas', ombro: 'ombro', triceps: 'tríceps', biceps: 'bíceps' };
+  const GEN_LABEL = { perna: 'perna', peito: 'peito', costas: 'costas', ombro: 'ombro', triceps: 'tríceps', biceps: 'bíceps', core: 'core' };
   const GOALS = {
     massa:     { label: 'ganhar massa',            sets: '3 séries × 8–12',  rest: 90,  max: 9 },
     calorias:  { label: 'queimar calorias',        sets: '4 séries × 15–20', rest: 30,  max: 9 },
@@ -1813,7 +1969,7 @@
     return restDefault();
   }
   const FOCUS_PREFIX = 'treino-focus:';
-  const FREE_DAYS = ['qua', 'sab', 'dom'];
+  const FREE_DAYS = ['sab', 'dom'];
 
   function joinPt(arr){
     return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' e ' + arr[arr.length - 1];
@@ -1941,29 +2097,28 @@
   });
 
   // ---- corrida ----
-  const RUN_PLAN_KEY = 'treino-run-plan';
+  const RUN_PLAN_KEY = 'treino-run-plan2';
   const RUNS_KEY = 'treino-runs';
   const WARM_SEC = 300;
-  const iv = (run, walk, reps) => ({ t: 'iv', run, walk, reps });
-  const co = (min) => ({ t: 'co', run: min });
+  const hiv = (run, walk, reps) => ({ t: 'iv', run, walk, reps, hard: true });
+  const co = (min, short) => ({ t: 'co', run: min, short: !!short });
+  // [quarta = corrida principal, quinta = corrida leve depois do treino de superiores]
   const RUN_PLAN = [
-    [iv(1, 2, 8), iv(1, 2, 8)],
-    [iv(2, 2, 6), iv(2, 2, 6)],
-    [iv(3, 2, 6), iv(3, 2, 6)],
-    [iv(4, 2, 5), iv(4, 2, 5)],
-    [iv(5, 2, 4), iv(6, 2, 4)],
-    [iv(8, 2, 3), iv(10, 2, 3)],
-    [iv(10, 1, 3), iv(15, 1, 2)],
-    [co(20), co(25)],
-    [co(25), co(30)],
-    [co(30), co(35)],
-    [co(30), co(40)],
-    [co(35), co(45)],
-    [co(35), co(50)],
-    [co(40), co(55)],
-    [co(40), co(60)],
-    [co(30), co(70)]
+    [co(25), co(15, true)],
+    [hiv(2, 2, 6), co(18, true)],
+    [co(30), co(15, true)],
+    [hiv(3, 2, 6), co(18, true)],
+    [co(33), co(15, true)],
+    [co(25), co(15, true)],
+    [hiv(4, 2, 6), co(18, true)],
+    [co(36), co(15, true)],
+    [hiv(5, 2, 5), co(18, true)],
+    [co(38), co(15, true)],
+    [hiv(6, 2, 5), co(18, true)],
+    [co(40), co(15, true)]
   ];
+  const RUN_NOTES = { 1: 'Antes de começar, faça um teste de 3 km no seu ritmo e registre como corrida livre. Seu ritmo leve é cerca de 1 min/km mais lento que o do teste.', 6: 'Semana de alívio: menos volume para o corpo assimilar o treino.', 12: 'Semana final: se estiver bem, faça a corrida longa de 10 km no sábado.' };
+  const RUN_LONG = { 7: 5, 8: 6, 9: 7, 10: 8, 11: 9, 12: 10 };
   const RUN_TOTAL = RUN_PLAN.length * 2;
 
   function runDone(){
@@ -1976,21 +2131,26 @@
   function saveRunList(l){ lsSet(RUNS_KEY, JSON.stringify(l)); }
   function specFor(done){ return RUN_PLAN[Math.floor(done / 2)][done % 2]; }
   function describeSpec(s){
-    return s.t === 'iv' ? s.run + ' min correndo + ' + s.walk + ' min caminhando × ' + s.reps : s.run + ' min correndo sem parar';
+    if(s.t === 'iv') return s.run + ' min forte + ' + s.walk + ' min leve × ' + s.reps;
+    return s.run + ' min contínuos em ritmo leve' + (s.short ? ', logo depois do treino de superiores' : '');
   }
-  function specMinutes(s){ return s.t === 'iv' ? 10 + s.reps * s.run + (s.reps - 1) * s.walk : 10 + s.run; }
+  function specMinutes(s){
+    const base = s.short ? 2 : 10;
+    return s.t === 'iv' ? base + s.reps * s.run + (s.reps - 1) * s.walk : base + s.run;
+  }
 
   function buildPhases(s){
-    const ph = [{ label: 'Aquecimento (caminhada)', kind: 'walk', sec: WARM_SEC }];
+    const ph = [];
+    if(!s.short) ph.push({ label: 'Aquecimento (caminhada ou trote leve)', kind: 'walk', sec: WARM_SEC });
     if(s.t === 'iv'){
       for(let r = 1; r <= s.reps; r++){
-        ph.push({ label: 'Corra', kind: 'run', sec: s.run * 60, round: r, rounds: s.reps });
-        if(r < s.reps) ph.push({ label: 'Caminhe', kind: 'walk', sec: s.walk * 60, round: r, rounds: s.reps });
+        ph.push({ label: 'Forte (esforço 7–8 de 10)', kind: 'run', sec: s.run * 60, round: r, rounds: s.reps });
+        if(r < s.reps) ph.push({ label: 'Leve (trote ou caminhada)', kind: 'walk', sec: s.walk * 60, round: r, rounds: s.reps });
       }
     }else{
-      ph.push({ label: 'Corra', kind: 'run', sec: s.run * 60, round: 1, rounds: 1 });
+      ph.push({ label: 'Corra em ritmo leve', kind: 'run', sec: s.run * 60, round: 1, rounds: 1 });
     }
-    ph.push({ label: 'Desaquecimento (caminhada)', kind: 'walk', sec: WARM_SEC });
+    ph.push({ label: 'Desaquecimento (caminhada)', kind: 'walk', sec: s.short ? 120 : WARM_SEC });
     return ph;
   }
 
@@ -2009,6 +2169,20 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
 
+  function renderRunLong(){
+    const el = document.getElementById('runLong');
+    const done = runDone();
+    if(done >= RUN_TOTAL){ el.hidden = true; return; }
+    el.hidden = false;
+    const week = Math.floor(done / 2) + 1;
+    if(week < 7){
+      el.innerHTML = '<h3>Corrida longa (opcional)</h3><p class="run-muted" style="margin:0">Começa na semana 7. Dentro do limite de 50 min você chega a cerca de 6 km; para fechar os 10 km, uma corrida mais longa no fim de semana vai ser necessária.</p>';
+    }else{
+      el.innerHTML = '<h3>Corrida longa (opcional) · semana ' + week + '</h3><p class="run-muted">Meta da semana: <strong style="color:var(--text)">' + RUN_LONG[week] + ' km</strong> em ritmo leve. Passa dos 50 min, então fica de fora da regra de segunda a sexta: faça no sábado, se estiver recuperado, e registre como corrida livre.</p>' +
+        '<div class="run-btns" style="margin-top:0"><button data-run-free>Registrar corrida livre</button></div>';
+    }
+  }
+
   function renderRunToday(){
     const el = document.getElementById('runToday');
     const label = document.getElementById('runWeekLabel');
@@ -2020,14 +2194,13 @@
       return;
     }
     const week = Math.floor(done / 2) + 1;
-    const letter = done % 2 === 0 ? 'A' : 'B';
+    const second = done % 2 === 1;
     const s = specFor(done);
-    const last = week === RUN_PLAN.length && letter === 'B';
     label.textContent = 'Semana ' + week + ' de ' + RUN_PLAN.length;
-    el.innerHTML = '<p class="run-muted" style="margin-bottom:4px">Próxima sessão · semana ' + week + ', sessão ' + letter + '</p>' +
+    el.innerHTML = '<p class="run-muted" style="margin-bottom:4px">Próxima sessão · semana ' + week + ' · ' + (second ? 'quinta (leve)' : 'quarta (principal)') + '</p>' +
       '<h3>' + describeSpec(s) + '</h3>' +
-      '<p class="run-muted">Duração total ≈ ' + specMinutes(s) + ' min, já com 5 min de aquecimento e 5 min de desaquecimento caminhando.' +
-      (last ? ' Esta é a corrida da meta: o objetivo é chegar aos 10 km, e o tempo é só uma referência.' : '') + '</p>' +
+      '<p class="run-muted">Duração total ≈ ' + specMinutes(s) + ' min' + (s.short ? ', sem aquecimento porque você já está aquecido do treino.' : ', já com 5 min de aquecimento e 5 min de desaquecimento.') +
+      (RUN_NOTES[week] ? ' ' + RUN_NOTES[week] : '') + '</p>' +
       '<div class="run-bar"><div style="width:' + Math.round(done / RUN_TOTAL * 100) + '%"></div></div>' +
       '<p class="run-muted">' + done + ' de ' + RUN_TOTAL + ' sessões concluídas</p>' +
       '<div class="run-btns"><button class="primary" data-run-start>▶ Iniciar sessão</button><button data-run-free>Registrar corrida livre</button></div>' +
@@ -2073,7 +2246,7 @@
     }).join('');
   }
 
-  function renderRun(){ renderRunToday(); renderRunStats(); renderRunHistory(); }
+  function renderRun(){ renderRunToday(); renderRunLong(); renderRunStats(); renderRunHistory(); }
 
   // ---- cronômetro de intervalos ----
   let rt = null;
@@ -2219,6 +2392,7 @@
   }
 
   document.addEventListener('click', (e) => {
+    if(e.target.closest('[data-goto-run]')){ document.querySelector('[data-run-tab]').click(); window.scrollTo(0, 0); return; }
     if(e.target.closest('[data-run-start]')){ startRunSession(); return; }
     if(e.target.closest('[data-run-free]')){ openRunForm({ minutes: '', plan: false, planChecked: false }); return; }
     if(e.target.closest('[data-run-pause]')){ toggleRunPause(); return; }
